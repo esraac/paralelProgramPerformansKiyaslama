@@ -1,0 +1,18 @@
+# Binary files
+matrix_mul
+*.exe
+*.o
+
+# Matrix data files (generated)
+a.txt
+b.txt
+c_result.txt
+py_result.txt
+
+# Python cache
+__pycache__/
+*.pyc
+
+# OS files
+.DS_Store
+Thumbs.db
