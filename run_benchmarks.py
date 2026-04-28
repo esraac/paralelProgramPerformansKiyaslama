@@ -23,12 +23,12 @@ def parse_time(output):
     return None
 
 def main():
-    N = 420  
-    processors = [1, 2, 3, 4, 5, 6]
+    N = 448 
+    processors = [1, 2, 4, 8, 16]
     
     print(f"--- Deney Baslatiliyor (N={N}) ---")
     
-    run_command(f"python3 generate_matrices.py {N}")
+    #run_command(f"python3 generate_matrices.py {N}")
 
     
     results = {"C": {}, "Python": {}}
@@ -37,14 +37,14 @@ def main():
         print(f"P={p} icin calistiriliyor...")
         
         if os.path.exists("matrix_mul"):
-            stdout, stderr = run_command(f"mpiexec -n {p} ./matrix_mul")
-            #stdout, stderr = run_command(f"mpiexec --oversubscribe -n {p} python3 matrix_mul.py")
+            #stdout, stderr = run_command(f"mpiexec -n {p} ./matrix_mul")
+            stdout, stderr = run_command(f"mpiexec --oversubscribe -n {p} ./matrix_mul")
             t_p = parse_time(stdout)
             if t_p:
                 results["C"][p] = t_p
         
-        stdout, stderr = run_command(f"mpiexec -n {p} python3 matrix_mul.py")
-        #stdout, stderr = run_command(f"mpiexec --oversubscribe -n {p} python3 matrix_mul.py")
+        #stdout, stderr = run_command(f"mpiexec -n {p} python3 matrix_mul.py")
+        stdout, stderr = run_command(f"mpiexec --oversubscribe -n {p} python3 matrix_mul.py")
         t_p = parse_time(stdout)
         if t_p:
             results["Python"][p] = t_p
@@ -64,7 +64,6 @@ def main():
                 print(f"{lang:<10} {p:<5} {tp:<12.4f} {s:<12.2f} {e:<12.2f}")
     
     print("="*60)
-    print("\nNot: Eger tabloda veri eksikse MPI kurulumunuzu kontrol edin.")
 
 if __name__ == "__main__":
     main()
